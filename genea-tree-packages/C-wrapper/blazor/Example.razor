@@ -1,0 +1,72 @@
+﻿@* Example.razor Blazor snippet - insert the Razor code provided earlier *@
+@page "/family-tree-demo"
+@inject IJSRuntime JS
+
+<h3>Family tree demo (Blazor interop)</h3>
+
+<div id="treeHost" style="width:100%;max-width:1200px;height:700px;border-radius:8px;"></div>
+
+<button class="btn btn-primary" @onclick="ExportSvg">Exporter SVG</button>
+
+@code {
+  private DotNetObjectReference<FamilyTreeInterop>? _dotNetRef;
+
+  protected override async Task OnAfterRenderAsync(bool firstRender)
+  {
+    if (firstRender)
+    {
+      _dotNetRef = DotNetObjectReference.Create(new FamilyTreeInterop());
+      // fetch or construct hierarchical data
+      var data = new {
+        id = "root",
+        firstName = "Grand",
+        lastName = "Parent",
+        gender = "M",
+        children = new[] {
+          new { id = "p1", firstName = "Lucien", lastName = "Ambomo", gender = "M", children = new object[] {
+            new { id = "p3", firstName = "Child", lastName = "Ambomo", gender = "M" }
+          } },
+          new { id = "p2", firstName = "Partner", lastName = "Dupont", gender = "F" }
+        }
+      };
+
+      // call JS interop to create component inside #treeHost
+      await JS.InvokeVoidAsync("geneaInterop.create", "#treeHost", data, new { dotNetRef = _dotNetRef, callback = "OnNodeClick" });
+    }
+  }
+
+  private async Task ExportSvg()
+  {
+    var svg = await JS.InvokeAsync<string>("geneaInterop.exportSVG", "#treeHost genea-tree");
+    if (!string.IsNullOrEmpty(svg))
+    {
+      // Example: download via data URI
+      await JS.InvokeVoidAsync("eval", $@"
+        (function() {{
+          var blob = new Blob([{JsonEncodedString(svg)}], {{type: 'image/svg+xml;charset=utf-8'}});
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url; a.download = 'family-tree.svg'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+        }})();");
+    }
+  }
+
+  // helper to safely put svg string into JS eval call (escape)
+  private static string JsonEncodedString(string s) => System.Text.Json.JsonSerializer.Serialize(s);
+
+  public class FamilyTreeInterop
+  {
+    [JSInvokable]
+    public Task OnNodeClick(object nodeData)
+    {
+      // called from JS via DotNet reference when a node is clicked
+      Console.WriteLine("Node clicked: " + System.Text.Json.JsonSerializer.Serialize(nodeData));
+      return Task.CompletedTask;
+    }
+  }
+
+  public void Dispose()
+  {
+    _dotNetRef?.Dispose();
+  }
+}

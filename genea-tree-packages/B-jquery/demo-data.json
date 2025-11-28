@@ -1,0 +1,40 @@
+﻿{
+  "id": "root",
+  "firstName": "Grand",
+  "lastName": "Parent",
+  "gender": "M",
+  "birthDate": "1955-06-10",
+  "children": [
+    {
+      "id": "p1",
+      "firstName": "Lucien",
+      "lastName": "Ambomo",
+      "gender": "M",
+      "birthDate": "1990-04-12",
+      "notes": "Analyste informatique",
+      "children": [
+        {
+          "id": "p3",
+          "firstName": "Child",
+          "lastName": "Ambomo",
+          "gender": "M",
+          "birthDate": "2018-05-01"
+        },
+        {
+          "id": "p4",
+          "firstName": "Sibling",
+          "lastName": "Ambomo",
+          "gender": "F",
+          "birthDate": "2020-01-11"
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "firstName": "Partner",
+      "lastName": "Dupont",
+      "gender": "F",
+      "birthDate": "1988-09-02"
+    }
+  ]
+}

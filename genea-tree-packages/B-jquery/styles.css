@@ -1,0 +1,19 @@
+﻿/* styles.css (insert the CSS from the D3 package earlier) */
+/* src/styles.css - theme for D3 tree demo */
+:root{
+  --bg:#0f1724;
+  --panel-bg:#0b1220;
+  --muted:#94a3b8;
+}
+
+body { margin:0; font-family: "Segoe UI", Roboto, Arial, sans-serif; background: #071026; color:#e6eef8; }
+
+.g-root { font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+
+.node .card { rx:10; ry:10; }
+.node .name { pointer-events:none; }
+.node .meta { pointer-events:none; color:var(--muted); }
+
+path.link { fill:none; stroke: rgba(255,255,255,0.12); stroke-width:2; }
+
+.gt-tooltip { z-index: 9999; }

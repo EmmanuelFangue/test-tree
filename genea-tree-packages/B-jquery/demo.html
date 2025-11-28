@@ -1,0 +1,39 @@
+﻿<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>jQuery Genea Demo</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: "Segoe UI", Roboto, Arial, sans-serif; background: linear-gradient(180deg,#071024,#071126); color:#fff; margin:12px; }
+    #family-tree { width:100%; max-width:1100px; height:640px; background: linear-gradient(180deg,#071028,#071126); border-radius:8px; padding:12px; overflow:auto; }
+    button { padding:6px 8px; border-radius:6px; border:none; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <h2>jQuery fallback — Family Tree Demo</h2>
+  <div id="family-tree"></div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="jquery-genea.js"></script>
+  <script>
+    // small sample flat data (id + children ids)
+    const sample = [
+      { id: 'root', firstName: 'Grand', lastName: 'Parent', gender: 'M', birthDate: '1955-06-10', children: ['p1','p2'] },
+      { id: 'p1', firstName: 'Lucien', lastName: 'Ambomo', gender: 'M', birthDate: '1990-04-12', children: ['p3','p4'] },
+      { id: 'p2', firstName: 'Partner', lastName: 'Dupont', gender: 'F', birthDate: '1988-09-02' },
+      { id: 'p3', firstName: 'Child', lastName: 'Ambomo', gender: 'M', birthDate: '2018-05-01' },
+      { id: 'p4', firstName: 'Sibling', lastName: 'Ambomo', gender: 'F', birthDate: '2020-01-11' }
+    ];
+
+    $(function () {
+      jQueryGenea.render('#family-tree', sample, {
+        onEdit: function (node) { alert('Edit: ' + (node.firstName || '') + ' ' + (node.lastName || '')); },
+        onDelete: function (node) { if (confirm('Supprimer ' + (node.firstName || '') + '?')) alert('Deleted ' + node.id); },
+        onAncestors: function (node) { alert('Afficher ancêtres de ' + (node.firstName || '')); },
+        onDescendants: function (node) { alert('Afficher descendants de ' + (node.firstName || '')); }
+      });
+    });
+  </script>
+</body>
+</html>
